@@ -9,16 +9,33 @@ st.set_page_config(page_title="Superstore!!!", page_icon=":metal:", layout="wide
 st.title(" :metal: Sample Superstore EDA")
 st.markdown('<style>div.block-container{padding-top:3rem;}<style>', unsafe_allow_html = True)
 
-fl = st.file_uploader(" :file_folder: Upload a file", type=(["csv", "txt", "xlsx"]))
+
+fl = st.file_uploader(
+    "📁 Upload a file",
+    type=["csv", "txt", "xlsx", "xls"]
+)
+
 if fl is not None:
     filename = fl.name
-    st.write(filename)
-    df=pd.read_csv(filename)
+
+    if filename.endswith((".csv", ".txt")):
+        df = pd.read_csv(fl)
+    else:
+        df = pd.read_excel(fl)
+
 else:
-    os.chdir(r"/Users/arhana/statique")
-    df = pd.read_excel("/Users/arhana/statique/Sample - Superstore.xls")
-    df.to_csv("Sample - Superstore.csv", index=False)
-    #df = pd.read_excel("/Users/arhana/statique/Sample - Superstore.xls")
+    df = pd.read_excel("Sample - Superstore.xls")
+
+# fl = st.file_uploader(" :file_folder: Upload a file", type=(["csv", "txt", "xlsx"]))
+# if fl is not None:
+#     filename = fl.name
+#     st.write(filename)
+#     df=pd.read_csv(filename)
+# else:
+#     os.chdir(r"/Users/arhana/statique")
+#     df = pd.read_excel("/Users/arhana/statique/Sample - Superstore.xls")
+#     df.to_csv("Sample - Superstore.csv", index=False)
+#     #df = pd.read_excel("/Users/arhana/statique/Sample - Superstore.xls")
 
 col1, col2 = st.columns((2))
 df["Order Date"] = pd.to_datetime(df["Order Date"])
